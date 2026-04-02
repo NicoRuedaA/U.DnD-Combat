@@ -18,10 +18,15 @@ public class MovementSystem : MonoBehaviour
     }
 
 
+    private void Awake()
+    {
+        // BUG FIX: _instance se asignaba en Start(), pero otros singletons lo referencian en Awake().
+        // Movido a Awake() para garantizar que está disponible cuando otros MonoBehaviours lo necesiten.
+        _instance = this;
+    }
+
     private void Start()
     {
-
-        _instance = this;
     }
 
 
@@ -50,6 +55,23 @@ public class MovementSystem : MonoBehaviour
             HexGrid.instance.GetTileAt(hexPosition).EnableHighlight();
         }
         
+    }
+
+    public void ShowAttackRange(Unit selectedUnit)
+    {
+        // Usamos BFS para obtener los hexágonos en el rango de ataque
+        BFSResult attackRange = GraphSearch.BFSGetRange(HexGrid.instance.GetClosestHex(selectedUnit.transform.position),
+            selectedUnit.AttackRange);
+
+        Vector3Int unitPos = HexGrid.instance.GetClosestHex(selectedUnit.transform.position);
+
+        foreach (Vector3Int hexPosition in attackRange.GetRangePositions())
+        {
+            if (unitPos == hexPosition) continue;
+            // Podrías usar un color diferente si tu sistema de resaltado lo permite,
+            // por ahora usamos el mismo EnableHighlight que el movimiento.
+            HexGrid.instance.GetTileAt(hexPosition).EnableHighlight();
+        }
     }
 
     public void CalculateRange(Unit selectedUnit)

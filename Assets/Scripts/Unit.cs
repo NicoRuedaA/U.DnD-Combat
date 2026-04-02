@@ -148,7 +148,7 @@ public class Unit : MonoBehaviour
     {
         Random rnd = new Random();
         int dice  = rnd.Next(1, 21);  
-        int result;
+        int result = 0;
         switch (toRoll)
         {
             case playerStats.initative:
@@ -172,8 +172,12 @@ public class Unit : MonoBehaviour
 
 
 
-    internal int Damage, Health, MAX_HEALTH;
+    public int Damage;
+    public int Health;
+    public int MAX_HEALTH;
     
+
+    public int AttackRange = 1;
 
     public void Attack(Unit unitReference)
     {
@@ -184,7 +188,8 @@ public class Unit : MonoBehaviour
     {
         Health -= damage;
         _healtBar.UpdateHealth();
-        if(Health<= 0) Destroy(this);
+        // BUG FIX: Destroy(this) sólo destruía el componente, no el GameObject.
+        if (Health <= 0) Destroy(gameObject);
         
     }
 

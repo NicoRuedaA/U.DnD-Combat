@@ -34,9 +34,13 @@ public class CombatManager : MonoBehaviour
         }
     }
     
-    void Start()
+    void Awake()
     {
         _instance = this;
+    }
+
+    void Start()
+    {
         _turnNumber = 0;
 
         //CREO LA LISTA

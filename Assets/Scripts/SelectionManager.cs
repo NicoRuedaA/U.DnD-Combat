@@ -61,21 +61,12 @@ public class SelectionManager : MonoBehaviour
 
     public void HandleClick(Vector3 mousePos)
     {
-        /*Ray ray = Camera.main.ScreenPointToRay(mousePos);
-        
-        
-        
-        if (Physics.Raycast(ray, out hit))
+        // Si el clic es sobre un elemento de la UI (como un botón), no procesar la selección del mapa.
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
-            if (hit.transform.CompareTag("Selectable"))
-            {
-                HandleSelectableHit();
-            }
+            return;
         }
-        else
-        {
-            HandleNoHit();
-        }*/
+
         GameObject result;
         if (FindTarget(mousePos, out result))
         {
@@ -86,21 +77,15 @@ public class SelectionManager : MonoBehaviour
             }
             else
             {
-                
                 //_selected = hit.transform.parent.gameObject;
                 print(result.transform.parent.parent.name);
                 _onTerrainSelected?.Invoke(result);
             }
-            
         }
-        else UnitManager.instance.ClearSelection();
-        /*else
+        else 
         {
-            
-            //_selectedUnit.MovementFinished += ResetTurn;
             UnitManager.instance.ClearSelection();
-        }*/
-        
+        }
     }
 
     private bool FindTarget(Vector3 mousePos, out GameObject result)

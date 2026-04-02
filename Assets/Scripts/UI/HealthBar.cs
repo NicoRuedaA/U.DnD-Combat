@@ -20,6 +20,12 @@ public class HealthBar : MonoBehaviour
     {
         MAX_HEALTH = _unit.MAX_HEALTH;
         health = MAX_HEALTH;
+        // BUG FIX: El slider necesita maxValue inicializado para mostrarse correctamente.
+        if (healthSlider != null)
+        {
+            healthSlider.maxValue = MAX_HEALTH;
+            healthSlider.value = MAX_HEALTH;
+        }
     }
     
 

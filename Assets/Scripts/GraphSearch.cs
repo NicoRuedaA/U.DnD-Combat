@@ -95,11 +95,17 @@ public struct BFSResult
 
     public bool isHexPositionInRange(Vector3Int position)
     {
+        // BUG FIX: El diccionario puede ser null si el struct se instancia con 'new BFSResult()'.
+        if (visitedNodesDict == null) return false;
         return visitedNodesDict.ContainsKey(position);
     }
 
     public IEnumerable<Vector3Int> GetRangePositions()
-        => visitedNodesDict.Keys;
+    {
+        // BUG FIX: Proteger contra diccionario null al crear 'new BFSResult()' vacío.
+        if (visitedNodesDict == null) return new List<Vector3Int>();
+        return visitedNodesDict.Keys;
+    }
     
 }
 

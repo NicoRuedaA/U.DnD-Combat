@@ -85,7 +85,9 @@ public class GlowHighlight : MonoBehaviour
 
     public void HighlightValidPath()
     {
-        if(!isGlowing) return;
+        // BUG FIX: Antes salía si !isGlowing, pero un hex puede necesitar resaltado de camino
+        // sin haber pasado por ToggleGlow(true) primero. Ahora activa el glow si no está activo.
+        if (!isGlowing) ToggleGlow(true);
         foreach (Renderer renderer in glowMaterialDictionary.Keys)
         {
             foreach (Material item in glowMaterialDictionary[renderer])
