@@ -1,43 +1,81 @@
-# U.Dnd Combat - Unity Hex-Based Combat System
+# DnD Hex Combat — Turn-Based Tactical Prototype
 
-Este es un prototipo de sistema de combate táctico por turnos desarrollado en Unity, que utiliza un sistema de rejilla hexagonal (Hex-Grid) y mecánicas inspiradas en D&D.
+[![Unity](https://img.shields.io/badge/Unity-2022.x-black?logo=unity)](https://unity.com/)
+[![C#](https://img.shields.io/badge/C%23-OOP%20%7C%20Events%20%7C%20Singleton-purple?logo=csharp)](https://learn.microsoft.com/en-us/dotnet/csharp/)
+[![Status](https://img.shields.io/badge/Status-Prototype-orange)]()
 
-## 🚀 Características actuales
+![Hex Grid](hexagon%20grid.PNG)
 
-- **Sistema de Rejilla Hexagonal:** Implementación personalizada de coordenadas hexagonales y búsqueda de caminos (BFS).
-- **Gestión de Turnos:** Sistema de iniciativa que ordena a las unidades en una lista de combate.
-- **Movimiento Táctico:** Las unidades pueden moverse a través de la rejilla consumiendo puntos de movimiento, con visualización de rango y camino.
-- **Sistema de Combate:** Mecánica de ataque por rango con barras de vida funcionales y eliminación de unidades.
-- **Interfaz de Usuario (UI):** Menú contextual para unidades seleccionadas con botones de Acción (Mover/Atacar).
-- **Control de Cámara y Selección:** Sistema de raycasting optimizado que ignora la UI para evitar clics accidentales.
-
-## 🛠️ Tecnologías utilizadas
-
-- **Unity 2022.x / 2021.x**
-- **C#** (Programación orientada a objetos, Patrón Singleton, Eventos).
-- **TextMesh Pro** para elementos visuales de la UI.
-- **Algoritmos de Grafos:** Búsqueda en anchura (BFS) para cálculo de rangos.
-
-## 🎮 Cómo jugar (Prototipo)
-
-1. **Seleccionar Unidad:** Haz clic izquierdo sobre una unidad aliada en tu turno.
-2. **Elegir Acción:** Aparecerá un menú en pantalla con dos opciones:
-   - **Move (Mover):** Resalta el área alcanzable. Haz un clic para ver la ruta y un segundo clic en el destino para confirmar.
-   - **Attack (Atacar):** Resalta el rango de ataque. Haz clic en una unidad enemiga dentro del rango para infligir daño.
-3. **Fin de Turno:** El turno pasa automáticamente a la siguiente unidad en la lista de iniciativa tras realizar una acción.
-
-## 📂 Estructura del Proyecto (Scripts)
-
-- `Assets/Scripts/UI/`: Gestión de la interfaz, barras de vida y `CanvasManager`.
-- `Assets/Scripts/HexGrid/`: Lógica de la rejilla, coordenadas y generación de tiles.
-- `Assets/Scripts/Managers/`: `CombatManager`, `UnitManager` y `GameManager` que coordinan el flujo de juego.
-- `Assets/Scripts/Systems/`: `MovementSystem` y lógica de búsqueda de caminos.
-
-## 📝 Notas de Desarrollo
-
-- El proyecto utiliza un sistema de **Singletons** para los managers principales para facilitar la comunicación entre sistemas.
-- Se ha implementado una protección en el `SelectionManager` para asegurar que los clics en la UI no afecten a la selección del mapa.
-- El rango de ataque y movimiento es configurable por cada tipo de unidad en el Inspector.
+A turn-based tactical combat prototype built in Unity, featuring a custom hexagonal grid system and mechanics inspired by **Dungeons & Dragons**. Units move across the hex map, consume action points, and attack enemies within range — all resolved through a BFS pathfinding algorithm and an initiative-based turn order.
 
 ---
-Desarrollado como base para un sistema de combate RPG táctico.
+
+## Features
+
+- **Hex Grid** — Custom hexagonal coordinate system with tile generation and neighbour lookup
+- **BFS Pathfinding** — Breadth-first search for movement range calculation and path preview
+- **Turn System** — Initiative-ordered unit queue; turn passes automatically after each action
+- **Tactical Movement** — Click to preview path, click again to confirm; movement point tracking per unit
+- **Ranged Combat** — Attack range highlight, click-to-attack with HP bars and unit removal on defeat
+- **Contextual UI** — Per-unit action menu (Move / Attack) rendered via CanvasManager
+- **Input Handling** — Raycast-based selection with UI layer masking to prevent accidental clicks
+- **Singleton Managers** — `CombatManager`, `UnitManager`, `GameManager` coordinated via Singleton pattern
+
+---
+
+## Architecture
+
+```
+Assets/Scripts/
+├── HexGrid/        # Hex coordinate system, tile generation, grid logic
+├── Managers/       # CombatManager, UnitManager, GameManager (Singleton)
+├── Systems/        # MovementSystem, BFS pathfinding
+└── UI/             # CanvasManager, HP bars, contextual action menu
+```
+
+Each unit's movement range and attack range is configurable per prefab in the Inspector — no hardcoded values.
+
+---
+
+## How to Play
+
+1. **Select a unit** — left-click an allied unit on your turn
+2. **Choose an action** from the contextual menu:
+   - **Move** — highlights reachable tiles; click once to preview the path, click again to confirm
+   - **Attack** — highlights attack range; click an enemy within range to deal damage
+3. **Turn advances** automatically after each action following the initiative order
+
+---
+
+## Getting Started
+
+1. Clone the repository:
+```bash
+   git clone https://github.com/NicoRuedaA/DnDHexCombat.git
+```
+2. Open **Unity Hub** → Add → select the `DnDHexCombat/` folder
+3. Open the main combat scene and press **Play**
+
+**Recommended Unity version:** 2022.x or 2021.x
+
+---
+
+## Tech Stack
+
+| Category | Detail |
+|---|---|
+| Engine | Unity 2022.x |
+| Language | C# — OOP, Events, Singleton pattern |
+| Pathfinding | BFS (Breadth-First Search) |
+| UI | TextMesh Pro |
+| Shaders | Custom ShaderLab / HLSL (44% of codebase) |
+
+---
+
+## Context
+
+Built as a standalone prototype to explore hex grid implementation, graph-based pathfinding, and turn-based game architecture in Unity. The Singleton manager structure used here was later refined and extracted into [Unity-Packages](https://github.com/NicoRuedaA/Unity-Packages) for reuse across projects.
+
+---
+
+Developed by [Nico Rueda](https://github.com/NicoRuedaA)
