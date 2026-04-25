@@ -4,7 +4,7 @@
 [![C#](https://img.shields.io/badge/C%23-OOP%20%7C%20Events%20%7C%20Singleton-purple?logo=csharp)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 [![Status](https://img.shields.io/badge/Status-Prototype-orange)]()
 
-![Hex Grid](hexagon%20grid.PNG)
+![Hex Grid](/Docs/preview.gif)
 
 A turn-based tactical combat prototype built in Unity, featuring a custom hexagonal grid system and mechanics inspired by **Dungeons & Dragons**. Units move across the hex map, consume action points, and attack enemies within range — all resolved through a BFS pathfinding algorithm and an initiative-based turn order.
 
