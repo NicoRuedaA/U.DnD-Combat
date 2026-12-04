@@ -1,11 +1,15 @@
 # DnD Hex Combat — Turn-Based Tactical Prototype
 
+[![Play Live Demo](https://img.shields.io/badge/▶_Play_WebGL_Demo-nicorueda.dev-ff4f4f?style=for-the-badge)](https://nicorueda.dev/dnd-combat/)
+
 [![Unity](https://img.shields.io/badge/Unity-6000.3.11f1-black?logo=unity)](https://unity.com/)
 [![C#](https://img.shields.io/badge/C%23-OOP%20%7C%20Events%20%7C%20Singleton-purple?logo=csharp)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 [![Status](https://img.shields.io/badge/Status-Vertical%20Slice-brightgreen)]()
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-![Hex Grid](Docs/preview.gif)
+[![Hex Grid](Docs/preview.gif)](https://nicorueda.dev/dnd-combat/)
+
+> **Playable WebGL Demo:** [https://nicorueda.dev/dnd-combat/](https://nicorueda.dev/dnd-combat/)
 
 A turn-based tactical combat prototype built in **Unity 6 (`6000.3.11f1`)**, featuring a custom hexagonal grid system and mechanics inspired by **Dungeons & Dragons**. Units move across the hex map, consume action points, and attack enemies within range — resolved through a BFS pathfinding algorithm and an initiative-based turn queue.
 
